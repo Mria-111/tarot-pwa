@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="塔罗图标">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c1a44"/>
+      <stop offset="1" stop-color="#0f0b18"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3c66b"/>
+      <stop offset="1" stop-color="#d59cff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="128" y="72" width="256" height="368" rx="34" fill="rgba(255,255,255,.08)" stroke="#f3c66b" stroke-width="12"/>
+  <path d="M256 132l28 78 78 28-78 28-28 78-28-78-78-28 78-28z" fill="url(#star)"/>
+  <circle cx="256" cy="238" r="38" fill="none" stroke="#f7efff" stroke-width="10" opacity=".9"/>
+  <path d="M188 372h136" stroke="#d59cff" stroke-width="16" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#171222" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="塔罗解牌" />
+  <title>塔罗解牌</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Tarot PWA</p>
+        <h1>塔罗解牌</h1>
+        <p class="sub">输入问题，选择方向。程序会推荐牌阵，也可以手动选择。</p>
+      </div>
+      <button id="resetBtn" class="ghost">重置</button>
+    </section>
+
+    <section class="panel">
+      <label for="question">你的问题</label>
+      <textarea id="question" rows="3" placeholder="例如：我和 TA 接下来一个月的发展如何？"></textarea>
+
+      <div class="grid two">
+        <div>
+          <label for="topic">问题方向</label>
+          <select id="topic">
+            <option value="love">感情关系</option>
+            <option value="career">事业工作</option>
+            <option value="choice">选择决策</option>
+            <option value="self">自我状态</option>
+            <option value="daily">今日指引</option>
+          </select>
+        </div>
+        <div>
+          <label for="spread">牌阵</label>
+          <select id="spread"></select>
+        </div>
+      </div>
+
+      <div id="recommendation" class="hint"></div>
+      <button id="drawBtn" class="primary">洗牌并抽牌</button>
+    </section>
+
+    <section id="shuffleStage" class="panel hidden">
+      <div class="shuffle-deck" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="center muted">正在洗牌，整理问题能量……</p>
+    </section>
+
+    <section id="result" class="result hidden">
+      <div class="result-head">
+        <h2>解读结果</h2>
+        <div class="actions">
+          <button id="favoriteBtn" class="ghost">收藏</button>
+          <button id="copyBtn" class="ghost">复制</button>
+        </div>
+      </div>
+      <div id="cards" class="cards"></div>
+      <article id="reading" class="reading"></article>
+      <div class="actions wide">
+        <button id="deepBtn" class="primary">生成深度解读</button>
+        <button id="promptBtn" class="ghost">复制 AI 提示词</button>
+      </div>
+      <article id="deepReading" class="reading deep hidden"></article>
+    </section>
+
+    <section class="panel library">
+      <div class="result-head">
+        <h2>记录</h2>
+        <button id="clearHistoryBtn" class="ghost">清空</button>
+      </div>
+      <div class="tabs">
+        <button id="historyTab" class="tab active">历史</button>
+        <button id="favoritesTab" class="tab">收藏</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
